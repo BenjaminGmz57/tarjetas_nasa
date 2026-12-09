@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070941">
+    <meta name="description" content="Crea tarjetas de felicitación con imágenes astronómicas de NASA.">
+    <title>Tarjetas NASA | Un pedacito de cielo</title>
+    <link rel="stylesheet" href="tarjetas_style.css">
+    <script src="Tarjetas.js" defer></script>
+</head>
+<body>
+    <main class="app-shell">
+        <header class="page-header">
+            <h1>Crea una tarjeta<br class="desktop-break"> y regala un pedacito de cielo</h1>
+            <nav class="header-actions" aria-label="Enlaces y ayuda">
+                <button class="pill-button" id="how-it-works-button" type="button">¿Cómo funciona?</button>
+                <a class="pill-button" href="https://api.nasa.gov" target="_blank" rel="noopener noreferrer">
+                    Powered by api.nasa.gov
+                    <span class="external-icon" aria-hidden="true">↗</span>
+                </a>
+            </nav>
+        </header>
+
+        <section class="workspace" aria-label="Creador de tarjetas">
+            <article class="card-preview" aria-label="Vista previa de la tarjeta">
+                <div class="greeting-card" id="greeting-card">
+                    <img class="card-image" id="card-image" alt="" hidden>
+                    <div class="card-image-placeholder" id="card-image-placeholder" aria-hidden="true"></div>
+                    <div class="card-shade" aria-hidden="true"></div>
+                    <div class="card-copy">
+                        <p class="card-recipient" id="card-recipient">Para alguien especial</p>
+                        <h2 id="card-heading">¡Feliz cumpleaños!</h2>
+                        <p class="card-dedication" id="card-dedication">Un pedacito de cielo para celebrar contigo.</p>
+                        <p class="image-caption" id="image-caption"></p>
+                    </div>
+                    <span class="card-date" id="card-date"></span>
+                </div>
+                <p class="image-credit" id="image-credit"></p>
+                <p class="api-status" id="api-status" role="status" aria-live="polite">
+                    Selecciona una fecha para cargar la imagen astronómica.
+                </p>
+            </article>
+
+            <aside class="editor-panel" aria-label="Personaliza tu tarjeta">
+                <form id="card-form">
+                    <div class="form-field">
+                        <label for="recipient-name">¿Quién es esa persona especial?</label>
+                        <div class="inline-fields">
+                            <input id="recipient-name" name="name" type="text" maxlength="40" placeholder="Nombre" autocomplete="off">
+                            <select id="relationship" name="relationship" aria-label="Parentesco">
+                                <option value="pareja">Pareja</option>
+                                <option value="novio/a">Novio/a</option>
+                                <option value="amigo/a">Amigo/a</option>
+                                <option value="mamá">Mamá</option>
+                                <option value="papá">Papá</option>
+                                <option value="hermano/a">Hermano/a</option>
+                                <option value="hijo/a">Hijo/a</option>
+                                <option value="abuelo/a">Abuelo/a</option>
+                                <option value="compañero/a">Compañero/a</option>
+                                <option value="otra persona">Otra persona</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="celebration">¿Qué celebras?</label>
+                        <select id="celebration" name="celebration">
+                            <option value="cumpleaños">Cumpleaños</option>
+                            <option value="aniversario">Aniversario</option>
+                            <option value="graduación">Graduación</option>
+                            <option value="día especial">Un día especial</option>
+                            <option value="agradecimiento">Agradecimiento</option>
+                            <option value="logro">Un logro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="dedication">Dedica unas palabras</label>
+                        <textarea id="dedication" name="dedication" maxlength="180" rows="2" placeholder="Ej. ¡Feliz cumpleaños! Te quiero mucho."></textarea>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="date-day">¿Cuál es esa fecha especial?</label>
+                        <div class="date-fields">
+                            <select id="date-day" name="day" aria-label="Día">
+                                <option value="">Día</option>
+                            </select>
+                            <select id="date-month" name="month" aria-label="Mes">
+                                <option value="">Mes</option>
+                                <option value="01">Enero</option>
+                                <option value="02">Febrero</option>
+                                <option value="03">Marzo</option>
+                                <option value="04">Abril</option>
+                                <option value="05">Mayo</option>
+                                <option value="06">Junio</option>
+                                <option value="07">Julio</option>
+                                <option value="08">Agosto</option>
+                                <option value="09">Septiembre</option>
+                                <option value="10">Octubre</option>
+                                <option value="11">Noviembre</option>
+                                <option value="12">Diciembre</option>
+                            </select>
+                            <select id="date-year" name="year" aria-label="Año">
+                                <option value="">Año</option>
+                            </select>
+                        </div>
+                        <small class="date-help">Buscaremos la imagen astronómica publicada ese día.</small>
+                    </div>
+                </form>
+
+                <div class="download-row">
+                    <label class="sr-only" for="image-format">Formato de descarga</label>
+                    <select id="image-format" name="format" aria-label="Formato de descarga">
+                        <option value="png">PNG</option>
+                        <option value="jpeg">JPG</option>
+                    </select>
+                    <button class="download-button" id="download-button" type="button" disabled>
+                        Descargar tarjeta <span aria-hidden="true">↓</span>
+                    </button>
+                </div>
+                <p class="download-help">Descarga tu tarjeta en formato PNG o JPG.</p>
+            </aside>
+        </section>
+
+        <footer class="page-footer">
+            <span>Imágenes astronómicas: NASA APOD</span>
+            <img src="assets/images/logo_nasa.png" alt="NASA" width="48" height="48">
+        </footer>
+    </main>
+
+    <dialog class="help-dialog" id="how-it-works-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-content">
+            <button class="dialog-close" id="close-dialog-button" type="button" aria-label="Cerrar">×</button>
+            <p class="dialog-eyebrow">Tu tarjeta, hecha de universo</p>
+            <h2 id="dialog-title">¿Cómo funciona?</h2>
+            <ol>
+                <li>Escribe el nombre, elige el parentesco y selecciona qué celebras.</li>
+                <li>Indica una fecha. Buscaremos la imagen astronómica que NASA publicó ese día.</li>
+                <li>Escribe una dedicatoria, revisa la vista previa y descarga la tarjeta como PNG o JPG.</li>
+            </ol>
+            <p>La imagen y su fecha se muestran como referencia. Si NASA no tiene una imagen para la fecha elegida, verás un aviso.</p>
+        </div>
+    </dialog>
+</body>
+</html>
